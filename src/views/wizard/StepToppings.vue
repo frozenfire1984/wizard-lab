@@ -2,13 +2,16 @@
 import { useRouter } from 'vue-router'
 import { TOPPINGS } from '@/wizard/menu.data.ts'
 import { useOrderStore } from '@/stores/order.store.ts'
+import { useStepStore } from '@/stores/steps.store.ts'
 
-const order = useOrderStore();
+const order = useOrderStore()
+const step = useStepStore()
 
 const router = useRouter()
 
 function nextStep() {
   router.push({ name: 'wizard-delivery' })
+  step.onConfirm(1)
 }
 </script>
 

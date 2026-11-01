@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import { useOrderStore } from '@/stores/order.store.ts'
 import { useRouter } from 'vue-router'
+import { useOrderStore } from '@/stores/order.store.ts'
+import { useStepStore } from '@/stores/steps.store.ts'
 
 const order = useOrderStore()
+const step = useStepStore()
 
 const router = useRouter()
 
 function goToNewOrder () {
   order.newOrder()
   router.push('/wizard/size')
+  step.onReset()
 }
 </script>
 

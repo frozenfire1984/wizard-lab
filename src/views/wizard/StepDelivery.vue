@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { useOrderStore } from '@/stores/order.store.ts'
+import { useStepStore } from '@/stores/steps.store.ts'
 
 const order = useOrderStore()
+const step = useStepStore()
 
 const router = useRouter()
 
 function nextStep() {
   router.push({ name: 'wizard-confirm' })
+  step.onConfirm(2)
 }
 </script>
 

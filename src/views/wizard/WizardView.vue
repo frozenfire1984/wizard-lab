@@ -3,8 +3,10 @@ import { RouterLink, RouterView } from 'vue-router'
 import { useOrderStore } from '@/stores/order.store.ts'
 import { computed, inject } from 'vue'
 import { WIZARD_STEPS } from '@/wizard/steps.data.ts'
+import { useStepStore } from '@/stores/steps.store.ts'
 
 const order = useOrderStore()
+const step = useStepStore()
 
 const date = computed(() => {
   if (order.responseState?.date) {
@@ -27,6 +29,9 @@ const currentStep = inject('currentStep')
 <template>
   <section class="wizard">
     <aside class="wizard__aside">
+
+      <b>Last passed step: {{ step.lastConfirmedIndex }}</b>
+
       <nav class="wizard__step-nav">
         <RouterLink
           v-for="step in WIZARD_STEPS"

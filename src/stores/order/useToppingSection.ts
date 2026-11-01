@@ -1,5 +1,5 @@
 import { computed, type Ref } from 'vue'
-import { TOPPINGS } from '@/wizard/menu.ts'
+import { TOPPINGS } from '@/wizard/menu.data.ts'
 import type { ToppingId } from '@/types/pizza.types.ts'
 import type { OrderDraft } from '@/types/order.types.ts'
 

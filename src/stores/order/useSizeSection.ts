@@ -1,5 +1,5 @@
 import { computed, type Ref } from 'vue'
-import { SIZES } from '@/wizard/menu.ts'
+import { SIZES } from '@/wizard/menu.data.ts'
 import type { SizeId } from '@/types/pizza.types.ts'
 import type { OrderDraft } from '@/types/order.types.ts'
 

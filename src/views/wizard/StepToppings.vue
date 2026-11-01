@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { TOPPINGS } from '@/wizard/menu.ts'
-import { useOrderStore } from '@/stores/order.ts'
+import { TOPPINGS } from '@/wizard/menu.data.ts'
+import { useOrderStore } from '@/stores/order.store.ts'
 
 const order = useOrderStore();
 

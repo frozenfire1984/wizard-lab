@@ -6,8 +6,8 @@ import StepToppings from '@/views/wizard/StepToppings.vue'
 import StepDelivery from '@/views/wizard/StepDelivery.vue'
 import StepConfirm from '@/views/wizard/StepConfirm.vue'
 import ArchiveView from '@/views/ArchiveView.vue'
-import { useOrderStore } from '@/stores/order.ts'
-import { WIZARD_STEPS } from '@/wizard/steps.ts'
+import { useOrderStore } from '@/stores/order.store.ts'
+import { WIZARD_STEPS } from '@/wizard/steps.data.ts'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),

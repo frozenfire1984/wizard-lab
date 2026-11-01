@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
-import { useOrderStore } from '@/stores/order.ts'
+import { useOrderStore } from '@/stores/order.store.ts'
 
 const order = useOrderStore()
 

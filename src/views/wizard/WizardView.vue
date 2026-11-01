@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
-import { useOrderStore } from '@/stores/order.ts'
+import { useOrderStore } from '@/stores/order.store.ts'
 import { computed, inject } from 'vue'
-import { WIZARD_STEPS } from '@/wizard/steps.ts'
+import { WIZARD_STEPS } from '@/wizard/steps.data.ts'
 
 const order = useOrderStore()
 
@@ -12,6 +12,12 @@ const date = computed(() => {
   } else {
     return null
   }
+})
+
+//const order = useOrderStore()
+
+order.$subscribe((mutation, state) => {
+  console.log('[order]', mutation.type, JSON.parse(JSON.stringify(state)))
 })
 
 const currentStep = inject('currentStep')
@@ -53,11 +59,7 @@ const currentStep = inject('currentStep')
 
   <div class="debugger">
       <pre>
-        currentStep:
-        {{ currentStep }}
-
-        Draft:
-        {{ order.draft }}
+{{ order }}
       </pre>
   </div>
 
@@ -127,12 +129,15 @@ const currentStep = inject('currentStep')
 
 .debugger {
   position: fixed;
-  inset: auto auto 0 0;
-  width: fit-content;
-  overflow: auto;
+  //inset: auto 0 0 auto;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 300px;
+  overflow: scroll;
   padding: 10px;
   border: 1px gray solid;
   background-color: #fff;
-  font-size: 13px;
+  font-size: 10px;
 }
 </style>

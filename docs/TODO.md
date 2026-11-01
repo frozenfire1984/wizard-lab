@@ -9,7 +9,7 @@
   со старыми `children`, новый общий ещё не написан. Дип-линк временно открыт, это ожидаемо.
 
   **Сделано (этапы 1–2):** `WizardStep` и `NonEmptyArray` в `types/steps.types.ts`,
-  `WIZARD_STEPS` в `wizard/steps.ts` через `satisfies`, роутер собирает `children` из массива
+  `WIZARD_STEPS` в `wizard/steps.data.ts` через `satisfies`, роутер собирает `children` из массива
   (42 строки вместо прежних), меню в `WizardView` рисуется `v-for`-ом. Список шагов больше
   не дублируется.
 
@@ -112,7 +112,7 @@
   но кривая — `null` снова размазан по всем местам, где встречается тип.
 
   Сделать: вернуть `export type Timestamp = number` в `src/api/order.api.types.ts`,
-  затем две строки в `src/stores/order.ts`:
+  затем две строки в `src/stores/order.store.ts`:
 
   ```ts
   // строка ~137

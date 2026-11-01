@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useArchiveStore } from '@/stores/archive.ts'
+import { useArchiveStore } from '@/stores/archive.store.ts'
 
 const archive = useArchiveStore()
 

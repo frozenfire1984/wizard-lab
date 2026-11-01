@@ -1,5 +1,5 @@
 import { computed, type Ref } from 'vue'
-import { DELIVERY_PRICE } from '@/wizard/constants.ts'
+import { DELIVERY_PRICE } from '@/wizard/constants.data.ts'
 import type { OrderDraft } from '@/types/order.types.ts'
 
 export function useDeliverySection(draft: Ref<OrderDraft>) {

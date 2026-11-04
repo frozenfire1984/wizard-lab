@@ -1,15 +1,11 @@
-import { createRouter, createWebHistory, type RouteLocationAsPath, type RouteLocationRaw } from 'vue-router'
+import { createRouter, createWebHistory, type RouteLocationRaw } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import WizardView from '@/views/wizard/WizardView.vue'
 import type { RouteRecordRaw } from 'vue-router'
-import StepSize from '@/views/wizard/StepSize.vue'
-import StepToppings from '@/views/wizard/StepToppings.vue'
-import StepDelivery from '@/views/wizard/StepDelivery.vue'
-import StepConfirm from '@/views/wizard/StepConfirm.vue'
 import ArchiveView from '@/views/ArchiveView.vue'
-import { useOrderStore } from '@/stores/order.store.ts'
 import { WIZARD_STEPS } from '@/wizard/steps.data.ts'
 import { useStepStore } from '@/stores/steps.store.ts'
+import { stepIndex } from '@/utils/steps.utils.ts'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -31,9 +27,10 @@ const router = createRouter({
         meta: {
           title: step.title,
         },
-        beforeEnter: (to ,from) => {
+        beforeEnter: (to) => {
           const stepStore = useStepStore()
-          const index = WIZARD_STEPS.findIndex(s => s.name === to.name)
+
+          const index = stepIndex(to.name)
 
           if (index > stepStore.lastConfirmedIndex + 1) {
             const target = WIZARD_STEPS[stepStore.lastConfirmedIndex + 1]
@@ -52,7 +49,7 @@ const router = createRouter({
 
 router.afterEach((to) => {
   const step = useStepStore()
-  const index = WIZARD_STEPS.findIndex((s) => s.name === to.name)
+  const index = stepIndex(to.name)
   if (index !== -1) step.onEnter(index)
 })
 

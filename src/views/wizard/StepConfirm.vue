@@ -10,8 +10,8 @@ const router = useRouter()
 
 function goToNewOrder () {
   order.newOrder()
-  router.push('/wizard/size')
   step.onReset()
+  router.push({ name: 'wizard' })
 }
 </script>
 

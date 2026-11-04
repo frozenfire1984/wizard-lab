@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { SIZES } from '@/wizard/menu.data.ts'
 import { useOrderStore } from '@/stores/order.store.ts'
 import { useStepStore } from '@/stores/steps.store.ts'
+import { nextStep, stepIndex } from '@/utils/steps.utils.ts'
 
 const order = useOrderStore()
-const step = useStepStore()
+const stepStore = useStepStore()
 
 const router = useRouter()
+const route = useRoute()
 
-function nextStep() {
-  router.push({ name: 'wizard-toppings' })
-  step.onConfirm(0)
+function onNextClick() {
+  stepStore.onConfirm(stepIndex(route.name))
+  router.push(nextStep(route.name))
 }
 </script>
 
@@ -37,7 +39,7 @@ function nextStep() {
       {{ order.size?.selected?.title }}
     </div>
     <footer class="wizard-step__footer">
-      <button class="btn" @click="nextStep" :disabled="!order.draft.sizeId">Next</button>
+      <button class="btn" @click="onNextClick" :disabled="!order.draft.sizeId">Next</button>
     </footer>
   </div>
 </template>

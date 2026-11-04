@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useOrderStore } from '@/stores/order.store.ts'
 import { useStepStore } from '@/stores/steps.store.ts'
+import { nextStep, stepIndex } from '@/utils/steps.utils.ts'
 
 const order = useOrderStore()
-const step = useStepStore()
+const stepStore = useStepStore()
 
 const router = useRouter()
+const route = useRoute()
 
-function nextStep() {
-  router.push({ name: 'wizard-confirm' })
-  step.onConfirm(2)
+function onNextClick() {
+  stepStore.onConfirm(stepIndex(route.name))
+  router.push(nextStep(route.name))
 }
 </script>
 
@@ -127,7 +129,7 @@ function nextStep() {
       </form>
     </div>
     <footer class="wizard-step__footer">
-      <button class="btn" :disabled="!order.delivery.isFilled" @click="nextStep">Next</button>
+      <button class="btn" @click="onNextClick" :disabled="!order.delivery.isFilled">Next</button>
     </footer>
   </div>
 </template>

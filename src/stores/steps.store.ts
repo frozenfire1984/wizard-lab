@@ -3,7 +3,7 @@ import { ref, computed } from 'vue'
 
 export const useStepStore = defineStore('steps', () => {
 
-    const lastConfirmedIndex = ref(-1)
+  const lastConfirmedIndex = ref(-1)
 
   function onConfirm (index: number) {
     if (index > lastConfirmedIndex.value) lastConfirmedIndex.value = index

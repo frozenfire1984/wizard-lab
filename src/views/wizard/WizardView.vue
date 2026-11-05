@@ -4,6 +4,8 @@ import { useOrderStore } from '@/stores/order.store.ts'
 import { computed, inject } from 'vue'
 import { WIZARD_STEPS } from '@/wizard/steps.data.ts'
 import { useStepStore } from '@/stores/steps.store.ts'
+import ProgressBar from '@/components/ProgressBar.vue'
+import DebugPanel from '@/components/DebugPanel.vue'
 
 const order = useOrderStore()
 const step = useStepStore()
@@ -16,21 +18,17 @@ const date = computed(() => {
   }
 })
 
-//const order = useOrderStore()
-
 order.$subscribe((mutation, state) => {
   console.log('[order]', mutation.type, JSON.parse(JSON.stringify(state)))
 })
-
-const currentStep = inject('currentStep')
-
 </script>
 
 <template>
   <section class="wizard">
     <aside class="wizard__aside">
+      <b>{{ step.currentName }}</b>
 
-      <b>Last passed step: {{ step.lastConfirmedIndex }}</b>
+      <hr>
 
       <nav class="wizard__step-nav">
         <RouterLink
@@ -58,15 +56,12 @@ const currentStep = inject('currentStep')
     </aside>
 
     <main class="wizard__body">
+      <ProgressBar :percent="step.progress" label="Progress of order" />
       <RouterView />
     </main>
   </section>
 
-  <div class="debugger">
-      <pre>
-{{ order }}
-      </pre>
-  </div>
+  <DebugPanel :data="order" />
 
 </template>
 
@@ -90,8 +85,10 @@ const currentStep = inject('currentStep')
   display: grid;
   grid-template-columns: 1fr 4fr;
   block-size: 100%;
+  align-items: start;
 
   &__aside {
+    align-self: stretch;
     padding-right: 8px;
     border-right: 1px var(--pl-border-color) solid;
   }
@@ -101,11 +98,11 @@ const currentStep = inject('currentStep')
     flex-direction: column;
     gap: 16px;
 
-    /*.router-link-active ~ a {
+    .router-link-active ~ a {
       pointer-events: none;
       opacity: .5;
       text-decoration: none;
-    }*/
+    }
   }
 
   &__body {
@@ -117,6 +114,7 @@ const currentStep = inject('currentStep')
 :deep(.wizard-step) {
   display: flex;
   flex-direction: column;
+  gap: 16px;
 }
 
 :deep(.wizard-step__title) {
@@ -130,19 +128,8 @@ const currentStep = inject('currentStep')
 :deep(.wizard-step__footer) {
   display: flex;
   justify-content: end;
-}
-
-.debugger {
-  position: fixed;
-  //inset: auto 0 0 auto;
-  top: 0;
-  right: 0;
-  height: 100%;
-  width: 300px;
-  overflow: scroll;
-  padding: 10px;
-  border: 1px gray solid;
-  background-color: #fff;
-  font-size: 10px;
+  margin-top: 12px;
+  border-top: 1px #ccc solid;
+  padding-block: 12px;
 }
 </style>

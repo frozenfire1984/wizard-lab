@@ -35,8 +35,6 @@ function onNextClick() {
           <button class="btn" @click="order.size.select(size.id)">Choice</button>
         </li>
       </ul>
-      <hr />
-      {{ order.size?.selected?.title }}
     </div>
     <footer class="wizard-step__footer">
       <button class="btn" @click="onNextClick" :disabled="!order.draft.sizeId">Next</button>

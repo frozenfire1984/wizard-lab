@@ -7,7 +7,7 @@ import type { SubmitOrderResponse } from '@/api/order.api.types.ts'
 import type { ArchiveOrder } from '@/types/archive.types.ts'
 import { submitOrderApi } from '@/api/order.api.ts'
 import { useArchiveStore } from '@/stores/archive.store.ts'
-import { emptyDraft, buildOrder } from '@/utils/order.utils.ts'
+import { emptyDraft, buildOrder, buildArchiveOrder } from '@/utils/order.utils.ts'
 import { useSizeSection } from '@/stores/order/useSizeSection.ts'
 import { useToppingSection } from '@/stores/order/useToppingSection.ts'
 import { useDeliverySection } from '@/stores/order/useDeliverySection.ts'
@@ -70,12 +70,13 @@ export const useOrderStore = defineStore('order', () => {
         checkoutStatus.value = 'success'
         responseState.value = resp
 
-        const orderArchive: ArchiveOrder = {
-          ...builtOrder,
-          orderId: resp.orderId,
-          date: resp.date,
-          priceFromServer: resp.price,
-        }
+        const orderArchive = buildArchiveOrder(
+          size.selected.value,
+          topping.items.value,
+          discount.value,
+          draft.value,
+          resp
+        )
 
         archive.addItem(orderArchive)
         clearOrder()

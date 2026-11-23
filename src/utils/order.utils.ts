@@ -1,4 +1,8 @@
 import type { OrderDraft, OrderFinal, Price } from '@/types/order.types.ts'
+import type { Size, Topping } from '@/types/pizza.types.ts'
+import type { DeliveryMethod } from '@/types/delivery.types.ts'
+import type { ArchiveOrder } from '@/types/archive.types.ts'
+import type { SubmitOrderResponse } from '@/api/order.api.types.ts'
 
 export function emptyDraft():OrderDraft {
   return {
@@ -36,5 +40,44 @@ export function buildOrder(draft: OrderDraft, price: Price):OrderFinal {
     city,
     address,
     price,
+  }
+}
+
+export function buildArchiveOrder(
+  size: Size | undefined,
+  topping: Topping[],
+  discount: number,
+  draft: OrderDraft,
+  resp: SubmitOrderResponse
+): ArchiveOrder {
+
+  if (!size) throw new Error('buildArchiveOrder: size not exist')
+  if (topping.length === 0) throw new Error('buildArchiveOrder: topping is empty')
+
+  const base = {
+    size: { ...size },
+    topping: topping.map(item => ({ ...item })),
+    discount,
+    deliveryMethod: draft.deliveryMethod,
+    firstName: draft.firstName,
+    lastName: draft.lastName,
+    phone: draft.phone,
+    orderId: resp.orderId,
+    date: resp.date,
+    priceFromServer: resp.price,
+  }
+
+  if (draft.deliveryMethod === 'courier') {
+    return {
+      ...base,
+      city: draft.city,
+      address: draft.address,
+      deliveryMethod: 'courier',
+    }
+  }
+
+  return {
+    ...base,
+    deliveryMethod: 'pickup',
   }
 }

@@ -15,3 +15,13 @@ export function nextStep(name: RouteRecordName): RouteLocationRaw {
 
   return { name: next.name } as RouteLocationRaw
 }
+
+export function prevStep(name: RouteRecordName): RouteLocationRaw {
+  const index = stepIndex(name)
+  if (index === -1) throw new Error(`prevStep: "${String(name)}" — is not step of wizard`)
+
+  const prev = WIZARD_STEPS[index - 1]
+  if (!prev) throw new Error(`prevStep: before "${String(name)}" steps are not exist`)
+
+  return { name: prev.name } as RouteLocationRaw
+}

@@ -1,23 +1,30 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { useOrderStore } from '@/stores/order.store.ts'
 import { useStepStore } from '@/stores/steps.store.ts'
+import { prevStep } from '@/utils/steps.utils.ts'
 
 const order = useOrderStore()
 const step = useStepStore()
 
 const router = useRouter()
+const route = useRoute()
 
 function goToNewOrder () {
   order.newOrder()
   step.onReset()
   router.push({ name: 'wizard' })
 }
+
+function onPrevClick() {
+  router.push(prevStep(route.name))
+}
 </script>
 
 <template>
   <div class="wizard-step">
-    <h2 class="wizard-step__title">Step confirm</h2>
+    <button class="btn btn_wire" @click="onPrevClick">Back</button>
+    <h2 class="wizard-step__title">Step {{ step.currentName }}</h2>
     <div class="wizard-step__body">
       <div class="btn-wrapper">
         <button

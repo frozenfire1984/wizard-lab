@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { DISCOUNT, MIN_PRICE_FOR_DISCOUNT } from '@/wizard/constants.data.ts'
 import type { RequestStatus } from '@/types/request.types.ts'
 import type { OrderDraft } from '@/types/order.types.ts'
@@ -26,9 +26,6 @@ export const useOrderStore = defineStore('order', () => {
   // Delivery
   const delivery = useDeliverySection(draft)
 
-  // Gift
-  const gift = useGiftSection(draft)
-
   // Price
   const price = computed(() => {
     const base = size.selected.value?.price ?? 0
@@ -43,6 +40,15 @@ export const useOrderStore = defineStore('order', () => {
   })
 
   const totalPrice = computed(() => price.value - discount.value + delivery.price.value)
+
+  const priceWithoutDiscount = computed(() => price.value + delivery.price.value)
+
+  watch(priceWithoutDiscount, (value) => {
+    console.log('priceWithoutDiscount:', value)
+  }, { immediate: true })
+
+  // Gift
+  const gift = useGiftSection(draft, priceWithoutDiscount)
 
   // Confirm
   const responseState = ref<SubmitOrderResponse | null>(null)
@@ -94,7 +100,7 @@ export const useOrderStore = defineStore('order', () => {
 
   return {
     draft, size, topping,
-    totalPrice, discount, delivery, gift,
+    totalPrice, priceWithoutDiscount, discount, delivery, gift,
     responseState, checkoutStatus, checkout,  canStartNewOrder, newOrder
   }
 })

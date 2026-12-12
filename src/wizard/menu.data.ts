@@ -67,5 +67,10 @@ export const GIFTS: Gift[] = [
   {
     id: 'cake',
     title: 'Chocolate cake'
+  },
+  {
+    id: 'pie',
+    title: 'Apple pie',
+    is_extra: true,
   }
 ]

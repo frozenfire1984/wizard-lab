@@ -3,23 +3,23 @@ import { useRoute, useRouter } from 'vue-router'
 import { SIZES } from '@/wizard/menu.data.ts'
 import { useOrderStore } from '@/stores/order.store.ts'
 import { useStepStore } from '@/stores/steps.store.ts'
-import { nextStep, stepIndex } from '@/utils/steps.utils.ts'
+import { nextStep, prevStep, stepIndex } from '@/utils/steps.utils.ts'
 
 const order = useOrderStore()
-const stepStore = useStepStore()
+const step = useStepStore()
 
 const router = useRouter()
 const route = useRoute()
 
 function onNextClick() {
-  stepStore.onConfirm(stepIndex(route.name))
+  step.onConfirm(stepIndex(route.name))
   router.push(nextStep(route.name))
 }
 </script>
 
 <template>
   <div class="wizard-step">
-    <h2 class="wizard-step__title">Step size</h2>
+    <h2 class="wizard-step__title">Step {{ step.currentName }}</h2>
     <div class="wizard-step__body">
       <ul :class="$style.items">
         <li

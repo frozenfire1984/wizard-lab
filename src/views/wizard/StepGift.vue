@@ -1,30 +1,34 @@
 <script setup lang="ts">
 import { useRoute, useRouter } from 'vue-router'
-import { GIFTS } from '@/wizard/menu.data.ts'
 import { useOrderStore } from '@/stores/order.store.ts'
 import { useStepStore } from '@/stores/steps.store.ts'
-import { nextStep, stepIndex } from '@/utils/steps.utils.ts'
+import { nextStep, prevStep, stepIndex } from '@/utils/steps.utils.ts'
 
 const order = useOrderStore()
-const stepStore = useStepStore()
+const step = useStepStore()
 
 const router = useRouter()
 const route = useRoute()
 
 function onNextClick() {
-  stepStore.onConfirm(stepIndex(route.name))
+  step.onConfirm(stepIndex(route.name))
   router.push(nextStep(route.name))
+}
+
+function onPrevClick() {
+  router.push(prevStep(route.name))
 }
 </script>
 
 <template>
   <div class="wizard-step">
-    <h2 class="wizard-step__title">Step size</h2>
+    <button class="btn btn_wire" @click="onPrevClick">Back</button>
+    <h2 class="wizard-step__title">Step {{ step.currentName }}</h2>
     <div class="wizard-step__body">
       <ul :class="$style.items">
         <li
-          v-for="gift in GIFTS"
-          :class="[$style.item, { [$style.selected]: gift.id === order.draft.giftId }]"
+          v-for="gift in order.gift.giftsShow"
+          :class="[$style.item, { [$style.selected]: gift.id === order.draft.giftId, [$style.item_mark]: gift.is_extra }]"
           :key="gift.id"
         >
           <div>
@@ -59,6 +63,18 @@ function onNextClick() {
   padding: 12px;
   border: 1px lightgrey solid;
   border-radius: 8px;
+}
+
+.item_mark {
+  position: relative;
+
+  &::before {
+    content: "*";
+    position: absolute;
+    inset: 0 0 auto auto;
+    font-size: 20px;
+    color: red;
+  }
 }
 
 .title {

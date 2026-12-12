@@ -2,23 +2,28 @@
 import { useRoute, useRouter } from 'vue-router'
 import { useOrderStore } from '@/stores/order.store.ts'
 import { useStepStore } from '@/stores/steps.store.ts'
-import { nextStep, stepIndex } from '@/utils/steps.utils.ts'
+import { nextStep, prevStep, stepIndex } from '@/utils/steps.utils.ts'
 
 const order = useOrderStore()
-const stepStore = useStepStore()
+const step = useStepStore()
 
 const router = useRouter()
 const route = useRoute()
 
 function onNextClick() {
-  stepStore.onConfirm(stepIndex(route.name))
+  step.onConfirm(stepIndex(route.name))
   router.push(nextStep(route.name))
+}
+
+function onPrevClick() {
+  router.push(prevStep(route.name))
 }
 </script>
 
 <template>
   <div class="wizard-step">
-    <h2 class="wizard-step__title">Step delivery</h2>
+    <button class="btn btn_wire" @click="onPrevClick">Back</button>
+    <h2 class="wizard-step__title">Step {{ step.currentName }}</h2>
     <div class="wizard-step__body">
       <form action="" class="form-container">
         <div class="form-radio-group">

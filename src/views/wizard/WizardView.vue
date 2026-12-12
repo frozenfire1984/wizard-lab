@@ -30,7 +30,7 @@ order.$subscribe((mutation, state) => {
 
       <hr>
 
-      <nav class="wizard__step-nav">
+      <nav class="wizard__step-nav" :class="{ 'wizard__step-nav_blocked': order.checkoutStatus !== 'idle' }">
         <RouterLink
           v-for="step in WIZARD_STEPS"
           :key="step.name"
@@ -46,6 +46,10 @@ order.$subscribe((mutation, state) => {
 
       <div v-if="order.discount">
         Your discount: <strong :class="$style.discount">{{order.discount}}$</strong>
+      </div>
+
+      <div v-if="order.gift.isAbility" :class="$style.discount">
+        Вам дополнителньый подарок!
       </div>
 
       <div v-if="order.checkoutStatus === 'success'" :class="$style.susBadge">
@@ -97,6 +101,12 @@ order.$subscribe((mutation, state) => {
     display: flex;
     flex-direction: column;
     gap: 16px;
+
+    &_blocked a {
+      pointer-events: none;
+      opacity: .5;
+      text-decoration: none;
+    }
 
     .router-link-active ~ a {
       pointer-events: none;

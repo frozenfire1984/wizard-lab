@@ -23,7 +23,7 @@ function onPrevClick() {
 
 <template>
   <div class="wizard-step">
-    <button class="btn btn_wire" @click="onPrevClick">Back</button>
+    <button class="btn btn_wire" @click="onPrevClick" :disabled="order.checkoutStatus !== 'idle'">Back</button>
     <h2 class="wizard-step__title">Step {{ step.currentName }}</h2>
     <div class="wizard-step__body">
       <div class="btn-wrapper">

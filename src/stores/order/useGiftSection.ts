@@ -1,4 +1,4 @@
-import { computed, type Ref, type ComputedRef } from 'vue'
+import { computed, type Ref, type ComputedRef, watch } from 'vue'
 import { GIFTS } from '@/wizard/menu.data.ts'
 import type { OrderDraft } from '@/types/order.types.ts'
 import type { GiftId } from '@/types/gift.types.ts'
@@ -21,6 +21,10 @@ export function useGiftSection(draft: Ref<OrderDraft>, priceWithoutDiscount: Com
     })
   })
 
+  const isExtraSelected = computed(() => {
+    return selected.value?.is_extra
+  })
+
   function select(id: GiftId) {
     draft.value.giftId = id
   }
@@ -31,5 +35,12 @@ export function useGiftSection(draft: Ref<OrderDraft>, priceWithoutDiscount: Com
 
   const isChoice = computed(() => draft.value.giftId !== null)
 
-  return { selected, isAbility, giftsShow, select, reset, isChoice }
+  watch(isAbility, (value) => {
+    if (!value && isExtraSelected.value) {
+      console.log("RESET")
+      reset()
+    }
+  })
+
+  return { selected, isAbility, giftsShow, isExtraSelected, select, reset, isChoice }
 }

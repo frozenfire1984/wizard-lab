@@ -1,5 +1,6 @@
 import type { OrderDraft, OrderFinal, Price } from '@/types/order.types.ts'
 import type { Size, Topping } from '@/types/pizza.types.ts'
+import type { Gift } from '@/types/gift.types.ts'
 import type { DeliveryMethod } from '@/types/delivery.types.ts'
 import type { ArchiveOrder } from '@/types/archive.types.ts'
 import type { SubmitOrderResponse } from '@/api/order.api.types.ts'
@@ -14,6 +15,7 @@ export function emptyDraft():OrderDraft {
     phone: "",
     city: "",
     address: "",
+    giftId: null,
   }
 }
 
@@ -46,6 +48,7 @@ export function buildOrder(draft: OrderDraft, price: Price):OrderFinal {
 export function buildArchiveOrder(
   size: Size | undefined,
   topping: Topping[],
+  gift: Gift | undefined,
   discount: number,
   draft: OrderDraft,
   resp: SubmitOrderResponse
@@ -57,7 +60,8 @@ export function buildArchiveOrder(
   const base = {
     size: { ...size },
     topping: topping.map(item => ({ ...item })),
-    discount,
+    gift: gift ? { ...gift } : null,
+    discount: discount,
     deliveryMethod: draft.deliveryMethod,
     firstName: draft.firstName,
     lastName: draft.lastName,

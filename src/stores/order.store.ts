@@ -11,6 +11,7 @@ import { emptyDraft, buildOrder, buildArchiveOrder } from '@/utils/order.utils.t
 import { useSizeSection } from '@/stores/order/useSizeSection.ts'
 import { useToppingSection } from '@/stores/order/useToppingSection.ts'
 import { useDeliverySection } from '@/stores/order/useDeliverySection.ts'
+import { useGiftSection } from '@/stores/order/useGiftSection.ts'
 
 export const useOrderStore = defineStore('order', () => {
 
@@ -24,6 +25,9 @@ export const useOrderStore = defineStore('order', () => {
 
   // Delivery
   const delivery = useDeliverySection(draft)
+
+  // Gift
+  const gift = useGiftSection(draft)
 
   // Price
   const price = computed(() => {
@@ -73,6 +77,7 @@ export const useOrderStore = defineStore('order', () => {
         const orderArchive = buildArchiveOrder(
           size.selected.value,
           topping.items.value,
+          gift.selected.value,
           discount.value,
           draft.value,
           resp
@@ -89,7 +94,7 @@ export const useOrderStore = defineStore('order', () => {
 
   return {
     draft, size, topping,
-    totalPrice, discount, delivery,
+    totalPrice, discount, delivery, gift,
     responseState, checkoutStatus, checkout,  canStartNewOrder, newOrder
   }
 })

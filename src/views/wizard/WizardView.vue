@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import { useOrderStore } from '@/stores/order.store.ts'
-import { computed, inject } from 'vue'
+import { computed } from 'vue'
 import { WIZARD_STEPS } from '@/wizard/steps.data.ts'
 import { useStepStore } from '@/stores/steps.store.ts'
 import ProgressBar from '@/components/ProgressBar.vue'
@@ -128,6 +128,7 @@ order.$subscribe((mutation, state) => {
 :deep(.wizard-step__footer) {
   display: flex;
   justify-content: end;
+  gap: 8px;
   margin-top: 12px;
   border-top: 1px #ccc solid;
   padding-block: 12px;

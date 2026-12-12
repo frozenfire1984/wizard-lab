@@ -72,6 +72,11 @@ const archive = useArchiveStore()
                 <dd>{{ item.discount }}$</dd>
               </div>
 
+              <div v-if="item.gift" class="archive-item__dl-el">
+                <dt class="archive-item__dt">Gift: </dt>
+                <dd>{{ item.gift.title }}</dd>
+              </div>
+
               <div class="archive-item__dl-el">
                 <dt class="archive-item__dt">Price: </dt>
                 <dd>{{ item.priceFromServer }}$</dd>

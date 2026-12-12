@@ -24,11 +24,11 @@ hr {
   display: inline-flex;
   width: fit-content;
   padding: 0.5em 1em;
+  border: 1px darkgreen solid;
   background-color: darkgreen;
   color: #fff;
   border-radius: 6px;
   cursor: pointer;
-  border: none;
   font-size: 1rem;
 
   &:hover,
@@ -40,6 +40,16 @@ hr {
     pointer-events: none;
     filter: grayscale(100%);
     opacity: 0.8;
+  }
+
+  &_wire {
+    background-color: #fff;
+    color: darkgreen;
+
+    &:hover,
+    &:active {
+      background-color: #ccc;
+    }
   }
 }
 

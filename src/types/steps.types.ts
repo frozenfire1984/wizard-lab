@@ -6,6 +6,7 @@ export type WizardStepName =
   | 'wizard-size'
   | 'wizard-toppings'
   | 'wizard-delivery'
+  | 'wizard-gift'
   | 'wizard-confirm'
 
 export interface WizardStep {

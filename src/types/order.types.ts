@@ -1,4 +1,5 @@
 import type { SizeId, ToppingId } from '@/types/pizza.types.ts'
+import type { GiftId } from '@/types/gift.types.ts'
 import type { DeliveryMethod } from '@/types/delivery.types.ts'
 
 export type Price = number;
@@ -11,7 +12,8 @@ export interface OrderDraft {
   lastName: string,
   phone: string,
   city: string,
-  address: string
+  address: string,
+  giftId: GiftId | null,
 }
 
 interface OrderBase {
@@ -21,6 +23,7 @@ interface OrderBase {
   lastName: string,
   phone: string,
   price: Price,
+  giftId: GiftId | null,
 }
 
 export type OrderFinal =

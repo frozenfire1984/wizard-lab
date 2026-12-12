@@ -1,4 +1,5 @@
 import type { Size, Topping } from '@/types/pizza.types'
+import type { Gift } from '@/types/gift.types.ts'
 
 export const SIZES: Size[] = [
   {
@@ -52,4 +53,19 @@ export const TOPPINGS: Topping[] = [
     title: 'Cheese',
     price: 80,
   },
+]
+
+export const GIFTS: Gift[] = [
+  {
+    id: 'beer',
+    title: 'Beer'
+  },
+  {
+    id: 'cola',
+    title: 'Coca-cola'
+  },
+  {
+    id: 'cake',
+    title: 'Chocolate cake'
+  }
 ]
